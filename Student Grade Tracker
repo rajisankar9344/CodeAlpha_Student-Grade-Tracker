@@ -1,0 +1,190 @@
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Student {
+    int rollNo;
+    String name;
+    ArrayList<Double> marks;
+
+    Student(int rollNo, String name, ArrayList<Double> marks) {
+        this.rollNo = rollNo;
+        this.name = name;
+        this.marks = marks;
+    }
+
+    double calculateAverage() {
+        double total = 0;
+
+        for (double mark : marks) {
+            total += mark;
+        }
+
+        return total / marks.size();
+    }
+
+    double getHighest() {
+        double highest = marks.get(0);
+
+        for (double mark : marks) {
+            if (mark > highest) {
+                highest = mark;
+            }
+        }
+
+        return highest;
+    }
+
+    double getLowest() {
+        double lowest = marks.get(0);
+
+        for (double mark : marks) {
+            if (mark < lowest) {
+                lowest = mark;
+            }
+        }
+
+        return lowest;
+    }
+
+    String getGrade() {
+        double avg = calculateAverage();
+
+        if (avg >= 90) return "A+";
+        else if (avg >= 80) return "A";
+        else if (avg >= 70) return "B";
+        else if (avg >= 60) return "C";
+        else if (avg >= 50) return "D";
+        else return "F";
+    }
+
+    void display() {
+        System.out.println("\nRoll Number : " + rollNo);
+        System.out.println("Name        : " + name);
+        System.out.println("Marks       : " + marks);
+        System.out.printf("Average     : %.2f%n", calculateAverage());
+        System.out.println("Highest     : " + getHighest());
+        System.out.println("Lowest      : " + getLowest());
+        System.out.println("Grade       : " + getGrade());
+        System.out.println("Result      : " +
+            (calculateAverage() >= 50 ? "PASS" : "FAIL"));
+    }
+}
+
+public class StudentGradeTracker {
+
+    static ArrayList<Student> students = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
+
+    static void addStudent() {
+        System.out.print("Enter Roll Number: ");
+        int roll = sc.nextInt();
+        sc.nextLine();
+
+        for (Student s : students) {
+            if (s.rollNo == roll) {
+                System.out.println("Roll number already exists!");
+                return;
+            }
+        }
+
+        System.out.print("Enter Student Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter number of subjects: ");
+        int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Invalid number of subjects!");
+            return;
+        }
+
+        ArrayList<Double> marks = new ArrayList<>();
+
+        for (int i = 1; i <= n; i++) {
+            System.out.print("Enter mark for Subject " + i + ": ");
+            double mark = sc.nextDouble();
+
+            if (mark < 0 || mark > 100) {
+                System.out.println("Invalid mark! Enter 0 to 100.");
+                i--;
+            } else {
+                marks.add(mark);
+            }
+        }
+
+        students.add(new Student(roll, name, marks));
+
+        System.out.println("Student added successfully!");
+    }
+
+    static void displayStudents() {
+        if (students.isEmpty()) {
+            System.out.println("No student records available.");
+            return;
+        }
+
+        System.out.println("\n========== STUDENT SUMMARY REPORT ==========");
+
+        for (Student s : students) {
+            s.display();
+            System.out.println("--------------------------------------------");
+        }
+    }
+
+    static void searchStudent() {
+        System.out.print("Enter Roll Number: ");
+        int roll = sc.nextInt();
+
+        for (Student s : students) {
+            if (s.rollNo == roll) {
+                s.display();
+                return;
+            }
+        }
+
+        System.out.println("Student not found!");
+    }
+
+    public static void main(String[] args) {
+
+        int choice;
+
+        do {
+            System.out.println("\n================================");
+            System.out.println("      STUDENT GRADE TRACKER");
+            System.out.println("================================");
+            System.out.println("1. Add Student");
+            System.out.println("2. Display All Students");
+            System.out.println("3. Search Student");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    addStudent();
+                    break;
+
+                case 2:
+                    displayStudents();
+                    break;
+
+                case 3:
+                    searchStudent();
+                    break;
+
+                case 4:
+                    System.out.println("Thank you for using Grade Tracker!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
